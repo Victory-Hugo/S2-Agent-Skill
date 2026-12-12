@@ -1,0 +1,16 @@
+#* ============================================================
+#* Step 1. 数据预处理主执行配置
+#* ============================================================
+
+[paths]
+input_table  = "input/sample.tsv"
+cache_table  = "temp/1-data_preprocessing/1-1-data_preprocessing.tsv"
+result_table = "output/result/1-data_preprocessing/data_preprocessing.tsv"
+
+[tools]
+python_bin = "python3"   # 命令名或绝对路径
+module_1_1 = "python/1-1-data_preprocessing.py"
+
+[runtime]
+jobs      = 4
+overwrite = false        # false：复用已有缓存；true：重算

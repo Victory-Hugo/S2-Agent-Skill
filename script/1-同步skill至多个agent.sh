@@ -7,7 +7,7 @@
 #* 配置区开始
 #* ============================================================================
 
-SOURCE_DIR="/mnt/f/onedrive/文档（科研）/脚本/Download/S2-Agent-Skill/skills" #! 将此路径替换为你的 S2-Agent-Skill skills 目录路径
+SOURCE_DIR="/home/luolintao/C2-Github-Rep/S2-Agent-Skill/skills" #! 将此路径替换为你的 S2-Agent-Skill skills 目录路径
 
 #! codex的路径一般在 ~/.codex/skills/,若没有可以mkdir -p 创建
 #! claude 各账号的 skills/ 现在统一通过 ~/.claude-shared/skills/ 共享，
