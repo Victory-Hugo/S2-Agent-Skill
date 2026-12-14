@@ -23,6 +23,7 @@ output/result/<N>-<name>/      # 正式结果
 output/figure/<N>-<name>/      # 正式图
 temp/<N>-<name>/               # 中间文件、探索脚本
 cache/<N>-<name>/              # 缓存
+remote<N>-<name>/              # 远程脚本
 log/
 ```
 
