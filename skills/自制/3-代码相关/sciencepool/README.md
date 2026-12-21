@@ -21,9 +21,13 @@ sciencepool members check                                               # 检查
 
 在终端运行 `sciencepool`，进入管理界面：
 
-- 1 总览：每个账户的 5 小时和每周额度，读自客户端本地记录，不联网。
+- 1 总览：每个账户的 5 小时和每周额度。agy 与 Codex 在打开界面、按 `r` 和每 5 分钟时用客户端自带的只读命令实时查询（`agy usage --json`、Codex app-server），不消耗对话额度；Claude Code 没有这类命令，读它的本地缓存，在该账户会话中输入 `/usage` 后按 `r` 即更新。
 - 2 模型：登记账户、查看环境变量、Skills 与 MCP 矩阵。按 `a` 新增账户。
 - 3 成员：修改模型、账户和权限。按 `a` 新增成员。
 - 4 团队：运行与任务依赖链。按 Enter 打开只读监控。
 
-所有写入都先预览差异，按 `y` 才执行，并可用 `sciencepool models rollback` 回滚。账户、环境变量和 Skills/MCP 同步的写法见 `config-example/models.example.toml`。
+所有写入都先预览差异，按 `y` 才执行（Esc 取消；预览后配置被别处改动会拒绝写入），并可用 `sciencepool models rollback` 回滚。按 `?` 查看按键。账户、环境变量和 Skills/MCP 同步的写法见 `config-example/models.example.toml`。
+
+## 只读监控
+
+`sciencepool watch` 查看本项目运行：先显示最新记录，向上滚动时分批加载更早内容，`End` 回到底部继续跟随，`H` 切换历史任务，`?` 查看按键。退出监控不影响任务。
