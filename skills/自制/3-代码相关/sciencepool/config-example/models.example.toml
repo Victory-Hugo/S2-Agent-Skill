@@ -1,0 +1,69 @@
+# SciencePool 账户与托管资源示例（models.toml）
+#
+# 位置：${XDG_CONFIG_HOME:-~/.config}/sciencepool/models.toml，仅在本机生效。
+# 建议用 `sciencepool models ...` 命令修改：每次先预览差异，加 --apply 才写入，
+# 并留下可回滚的记录。手工编辑也可以，注释会被保留。
+# 本文件只指向客户端自己的配置根，从不保存登录信息。路径均为虚构示例。
+
+schema = 1
+
+# ─────────── 账户：已有入口 + 已有配置根 ───────────
+# command 是你在终端输入的命令名（PATH 中的文件或交互式 Bash 函数）。
+# kind = file | function | auto。root 是原生配置根（CODEX_HOME、
+# CLAUDE_CONFIG_DIR，agy 为 ~/.gemini）。pin_root = true 时启动会导出配置根变量，
+# 适用于“普通文件入口 + 非默认配置根”；函数入口通常自己设置，保持 false。
+
+[accounts.codex-main]
+provider = "codex"
+command = "codex"
+kind = "file"
+root = "/home/alice/.codex"
+
+[accounts.codex-lab]
+provider = "codex"
+command = "codex-lab"        # ~/.bashrc 中的函数，内部设置 CODEX_HOME
+kind = "function"
+root = "/home/alice/.codex-lab"
+
+[accounts.claude-main]
+provider = "claude"
+command = "claude"
+kind = "file"
+root = "/home/alice/.claude"
+
+# ─────────── 环境变量：All → CLI → 账户，后者覆盖前者 ───────────
+# 写法：KEY = "值"（可为空字符串）、{ unset = true }（在子进程中移除）、
+# { disabled = true }（不再套用上级托管值，父进程原值照常传入）、
+# { from = "VAR" }（启动时取当前进程的变量，适合密钥）、{ file = "/私有/文件" }。
+# 删除某个键即恢复继承。只影响 SciencePool 启动的子进程。
+
+[env.all]
+TZ = "UTC"
+
+[env.cli.codex]
+# EXAMPLE_FLAG = "1"
+
+[env.account.claude-main]
+# ANTHROPIC_API_KEY = { from = "MY_ANTHROPIC_KEY" }
+
+# ─────────── 代理预设（可选）：展开为 HTTP(S)_PROXY、ALL_PROXY、NO_PROXY 及小写形式 ───────────
+# [proxy]
+# enabled = true
+# scheme = "http"            # http | https | socks5 | socks5h
+# host = "127.0.0.1"
+# port = 8080
+# no_proxy = "localhost,127.0.0.1,::1"
+
+# ─────────── Skills：链接到各账户的原生 Skills 目录，默认全局启用 ───────────
+# [skills.sciencepool]
+# source = "/home/alice/.local/share/sciencepool/skills/claude/sciencepool"
+# variants = { codex = "/home/alice/.local/share/sciencepool/skills/codex/sciencepool" }
+# cli = { agy = false }      # 按 CLI 例外
+# accounts = { codex-lab = false }   # 按账户例外
+
+# ─────────── MCP：默认关闭，按 CLI 或账户启用 ───────────
+# 凭据只写变量名（env_vars / bearer_token_env_var），值由各账户自己的环境提供。
+# [mcp.files]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/alice/data"]
+# cli = { codex = true }
