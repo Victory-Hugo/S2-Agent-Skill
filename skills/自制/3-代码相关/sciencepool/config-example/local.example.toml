@@ -1,0 +1,102 @@
+# SciencePool 本机配置示例（local.toml）
+#
+# 用法：复制到 ~/.config/sciencepool/local.toml，再按本机情况修改。
+#
+# 这个文件只在本机生效，回答两个问题：
+#   1. 本机有哪些 AI 命令行入口可用           → [launchers.*]
+#   2. 每位成员用哪个入口、给什么权限          → [bindings.*]
+# 成员的岗位名称、提示词和默认模型写在 members.toml，那份可以和别人共享。
+#
+# 权限说明：示例全部使用 standard，即沿用客户端自己的权限和确认策略。
+# full 会让成员跳过客户端的确认、直接读写文件和执行命令。
+# 请只在信任的项目里，由你本人逐个决定是否改为 full。
+
+schema = 1
+
+# 一批任务最多同时运行几个成员。
+# 会写文件的任务另受项目写锁约束：同一项目同一时刻只运行一个写任务。
+max_parallel = 4
+
+# ───────────────────────── 入口 ─────────────────────────
+# 每个入口对应你在终端里直接输入的一个命令。
+#   provider  客户端类型：claude = Claude Code，codex = Codex CLI，agy = Antigravity CLI
+#   command   命令名，与终端里输入的完全一致，例如 claude、codex、claude-b
+#   kind      命令的形式：file = PATH 中的可执行文件
+#                         function = ~/.bashrc 里定义的 Bash 函数（常用于切换账户，例如 claude-b）
+#                         auto = 两种都接受
+# 同一个客户端有多个账户时，为每个账户的命令各写一个入口。
+# SciencePool 只调用这些命令，不读取、不修改它们的登录状态或配置。
+# 用 `sciencepool members` 可以检查每个入口是否可用。
+
+# Claude Code 主账户
+[launchers.claude_main]
+provider = "claude"
+command = "claude"
+kind = "auto"
+
+# Claude Code 第二账户（示例：.bashrc 中的 claude-b 函数）
+[launchers.claude_second]
+provider = "claude"
+command = "claude-b"
+kind = "auto"
+
+# Codex CLI 主账户
+[launchers.codex_main]
+provider = "codex"
+command = "codex"
+kind = "function"
+
+# Codex CLI 第二账户
+[launchers.codex_second]
+provider = "codex"
+command = "codex-b"
+kind = "function"
+
+# Antigravity CLI
+[launchers.agy_main]
+provider = "agy"
+command = "agy"
+kind = "file"
+
+# ─────────────────────── 成员绑定 ───────────────────────
+# 名称与 members.toml 中的成员一一对应，每位成员都必须有一项绑定。
+#   launcher    使用上面哪个入口
+#   permission  standard 或 full（见文件开头的权限说明）
+# 多位成员可以共用一个入口。经常同时开工的成员建议分到不同账户，以免同一账户被限流。
+
+# 文献检索
+[bindings.literature]
+launcher = "claude_main"
+permission = "standard"
+
+# 论文写作
+[bindings.writing]
+launcher = "claude_second"
+permission = "standard"
+
+# 代码工程师
+[bindings.engineer]
+launcher = "codex_main"
+permission = "standard"
+
+# 代码审阅师
+[bindings.review]
+launcher = "codex_second"
+permission = "standard"
+
+# 通用助手
+[bindings.assistant]
+launcher = "agy_main"
+permission = "standard"
+
+# ─────────────────────── 静默提醒 ───────────────────────
+# 只提醒，从不终止任务。科研计算长时间没有输出属于正常情况。
+[watchdog]
+# 启动后多少秒仍未收到任何事件就提醒
+startup_timeout_seconds = 120
+# 运行中静默多少秒给出提醒
+silent_warning_seconds = 180
+# 静默多少秒标记为“静默”，等待核查（仍不终止）
+silent_alert_seconds = 600
+# 同一会话最多追加返工或答复的轮数
+max_followup_rounds = 5

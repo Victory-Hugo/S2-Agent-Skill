@@ -1,0 +1,27 @@
+# 可共享。以此文件所在目录为基准定位 profiles。空模型表示遵循该入口的客户端默认值。
+schema = 1
+
+[members.literature]
+role = "文献检索"
+prompt = "profiles/literature.md"
+model = ""
+
+[members.writing]
+role = "论文写作"
+prompt = "profiles/writing.md"
+model = ""
+
+[members.engineer]
+role = "代码工程师"
+prompt = "profiles/engineer.md"
+model = ""
+
+[members.review]
+role = "代码审阅师"
+prompt = "profiles/review.md"
+model = ""
+
+[members.assistant]
+role = "通用助手"
+prompt = "profiles/assistant.md"
+model = ""

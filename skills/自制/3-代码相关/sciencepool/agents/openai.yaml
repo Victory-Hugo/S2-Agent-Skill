@@ -1,0 +1,6 @@
+interface:
+  display_name: "SciencePool"
+  short_description: "显式委派科研、写作、开发和代码审阅任务，核查结果并按原会话返工"
+  default_prompt: "使用 $sciencepool 组织已有成员并行完成当前任务，由你负责分工和验收。"
+policy:
+  allow_implicit_invocation: false
